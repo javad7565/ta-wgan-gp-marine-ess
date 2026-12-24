@@ -1,105 +1,69 @@
-# TA-WGAN-GP: Temporal-Aware Wasserstein GAN for Marine Wind-Power Scenarios
+# Temporal fidelity of generative wind-power scenarios (WGAN-SD)
 
-Code and data accompanying the paper:
+Code, processed data and results for the manuscript
 
-> **Temporal-Aware Wasserstein GAN with Self-Attention for Marine Wind-Power
-> Scenario Generation**
-> Javad Azarakhsh, Mahmoud Oukati Sadegh, Abdolhossein Mohammadrahimi
-> *Submitted to Ocean Engineering (Elsevier), 2026.*
+> Javad Azarakhsh, Mahmoud Oukati Sadegh, Abdolhossein Mohammadrahimi,
+> *Temporal fidelity of generative wind-power scenarios for planning marine microgrids under uncertainty*, 2026.
 
+Many wind-scenario GANs fold a time series into an image and judge it with a two-dimensional discriminator. This repository
+diagnoses what that layout misses, compares ten signals (seven candidates and three controls) that could repair it, and measures the effect
+on reserve and storage decisions of a marine microgrid. The folded baseline is called **F-WGAN** and the version with an added
+one-dimensional sequence discriminator **WGAN-SD**.
 
-## Results at a glance
+## What is where
 
+| Path | Content |
+|---|---|
+| `src/ship_ess/engine_a/` | models, training, baselines, metrics, decision model, data builders |
+| `experiments/` | experiment drivers and the scripts that write every table and figure |
+| `results/tables/`, `results/figs/` | per-run results, statistical tests, LaTeX tables and figures of the paper and its supplement |
+| `data/v2/**/*.json` | manifests: coordinates, years, splits, power curve, licence |
+| `tests/` | unit tests |
+| `reproduce.sh` | rebuilds all tables and figures from the archived runs |
 
+The processed arrays and the generated samples (about 0.9 GB) are attached to the release
+[v2.0.0](https://github.com/javad7565/ta-wgan-gp-marine-ess/releases/tag/v2.0.0) as four zip files. Unpack them in the repository root, so that `data/v2/` and `runs/` are filled.
 
-## Data and provenance
+## Variant names
 
-The hourly 100 m wind series were retrieved from the **Open-Meteo ERA5 archive
-endpoint**, which serves ECMWF ERA5 reanalysis without a credential step. They
-were *not* downloaded from the Copernicus Climate Data Store directly, though
-the same series can be rebuilt from either source. Both route points lie on
-ERA5's native 0.25 degree grid, so no horizontal interpolation is involved.
+The run folders use code IDs. The paper numbers the variants without gaps:
 
-| | Gulf of Oman | Persian Gulf |
-|---|---|---|
-| Latitude / Longitude | 25.00 N, 58.00 E | 26.50 N, 52.00 E |
-| Years | 2014-2023 | 2014-2023 |
-| Hourly samples | 87,648 | 87,648 |
-| 48 h profiles (N) | 3,650 | 3,650 |
+| Paper | V0 (F-WGAN) | V1 (WGAN-SD) | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | V10 | 1-D generator |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Code | V0 | V1 | V2 | V5 | V7 | V8 | V9 | V10 | V11 | V12 | V13 | V14 |
 
-Processed arrays live in `data/marine/*.npz` (~2 MB each); the coordinates,
-years, label counts, and turbine curve that define them are in the companion
-`manifest_*.json` files. The raw API response cache is not committed since it is
-re-fetchable from the manifests.
-
-**Attribution.** This work contains modified Copernicus Climate Change Service
-information (2014-2023). Neither the European Commission nor ECMWF is
-responsible for any use of that information. See [`data/README.md`](data/README.md).
+Code IDs V3 (GRU), V4 (Transformer) and V6 are implemented but were not trained on the grid, to bound GPU time. Baselines: `B1_hist` (B1a, historical
+windows), `B1_sb` (B1b, block bootstrap), `B2_copula`, `B3_ar`. DDPM and TimeGAN code is included but not used in the paper.
 
 ## Install
 
-Requires Python 3.12+.
+Python 3.12.
 
 ```bash
-git clone https://github.com/javad7565/ta-wgan-gp-marine-ess.git
-cd ta-wgan-gp-marine-ess
 pip install -r requirements.txt
 pip install -e .
+pytest
 ```
 
-## Reproduce
-
-Training, sampling, and metric evaluation all run from fixed seeds (0, 1, 2).
+## Reproduce the tables and figures (CPU)
 
 ```bash
-# Rebuild the marine dataset from the Open-Meteo ERA5 archive
-python experiments/run_marine.py
-
-# Main comparison: TA-WGAN-GP vs. four baselines, three seeds
-python experiments/run_engine_a_main.py
-
-# Component ablation (temporal critic, attention, spectral norm)
-python experiments/run_engine_a_ablation.py
-
-# Per-event-class fidelity breakdown
-python experiments/run_engine_a_per_class.py
-
-# Regenerate every LaTeX table and inline number in the manuscript
-python -m ship_ess.engine_a.build_paper_a
+bash reproduce.sh            # needs the data archive; about 1 h with WORKERS=12 (default 8 processes)
+git diff --stat results/     # compare with the published files
 ```
 
-Run the test suite with `pytest`.
+## Train again (GPU)
 
-Trained generator weights (~39 MB) are attached to the tagged release rather
-than committed, and are regenerable from the code and configuration above.
-
-## Repository layout
-
-```
-src/ship_ess/engine_a/   TA-WGAN-GP: generator, critics, training, metrics
-src/ship_ess/engine_b/   ESRDC 14-bus testbed and NSGA-II ESS sizing
-data/marine/             Processed per-site datasets and manifests
-experiments/             Runnable scripts for every reported result
-paper_a/                 Manuscript source, figures, generated tables
-tests/                   Test suite
-docs/project_structure.md  Detailed pipeline notes
+```bash
+python -m ship_ess.engine_a.data.build_v2 --help      # rebuild the data from Open-Meteo and Energinet
+python experiments/phase3.py drive --root runs_new/phase3 --seeds 3 --variants V0 V1 V2 V5 V7 V8 V9 V10 V11 V12 V13
+python experiments/phase2.py --help                   # diagnosis, sensitivity and short-record runs
+python experiments/phase4_cpu.py --out runs_new/phase4
 ```
 
-## Companion study
+The published runs used PyTorch 2.5.1 (CUDA 12.4) on an RTX 3090 and an RTX 4090. Results differ slightly between GPU models; every record
+states its device. Some runs were resumed from a checkpoint after a power cut and carry `resumed_after_epochs`.
 
-The ESS-sizing numbers quoted in the paper's discussion come from a companion
-shipboard-resilience study that drives NSGA-II sizing over an ESRDC-derived
-14-bus testbed using these scenarios. That code is in
-`src/ship_ess/engine_b/`; the manuscript is in preparation and is not included
-here.
+## Data sources and licences
 
-## Citing
-
-See [`CITATION.cff`](CITATION.cff), or use the GitHub "Cite this repository"
-button. Please cite the Ocean Engineering paper.
-
-## License
-
-Code is released under the MIT License ([`LICENSE`](LICENSE)). The ERA5-derived
-data in `data/marine/` carries Copernicus terms and its own attribution
-requirement, described in [`data/README.md`](data/README.md).
+See [`data/README.md`](data/README.md). The code is under the MIT License; the data keep the terms of their sources.
