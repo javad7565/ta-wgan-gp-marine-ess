@@ -1,46 +1,22 @@
 # Data
 
-## Contents
+Only the manifests (`v2/**/*.json`) are in this repository. The arrays (`.npz`) are attached to the [release v2.0.0](https://github.com/javad7565/ta-wgan-gp-marine-ess/releases/tag/v2.0.0).
 
-| File | Description |
-|---|---|
-| `marine/wind_gulf_of_oman.npz` | Processed 48 h normalized power profiles, Gulf of Oman (25.00 N, 58.00 E) |
-| `marine/wind_persian_gulf.npz` | Processed 48 h normalized power profiles, Persian Gulf (26.50 N, 52.00 E) |
-| `marine/manifest*.json` | Coordinates, years, event-label counts, turbine curve, split boundaries |
-| `input/bus_data.csv`, `input/branch_data.csv` | Shipboard microgrid network parameters (companion sizing study) |
+| Folder | Content | Source |
+|---|---|---|
+| `v2/era5/` | S1-S8, 1994-2023: hourly wind speed (`_hourly`), 8-day windows (`_H8`), 24-day windows (`_H24`), hourly interpolated to 5 min (`_I5`) | ERA5 via the Open-Meteo archive API |
+| `v2/ecmwf_ifs/` | the same sites, 2017-2023 | ECMWF IFS analysis via Open-Meteo |
+| `v2/cerra/` | S5-S7, used for the quantile-mapping condition at S5 | CERRA via Open-Meteo |
+| `v2/energinet/` | measured 5-min offshore production of DK1 and DK2, 2015-2025, and 2-day windows (`_M5`) | Energinet, Energi Data Service |
+| `v2/phase6/` | sensitivity conditions: deck-height turbine, quantile mapping, 11-, 5- and 2-year training records | derived from the above |
 
-Each site provides N = 3,650 overlapping 48 h profiles at 5-minute resolution
-(T = 576 steps), derived from ten years (2014-2023) of hourly 100 m wind speed
-and mapped to normalized power through a piecewise turbine curve
-(cut-in 3 m/s, rated 12 m/s, cut-out 25 m/s).
+The window files hold `X` (capacity factor), `y` (event labels) and the indices `idx_train`, `idx_val`, `idx_test`.
 
-The raw Open-Meteo response cache is not committed. It is re-fetchable from the
-coordinates and years recorded in the manifests via
-`python experiments/run_marine.py`.
+## Attribution
 
-## Source and licence
+- **ERA5 and CERRA.** Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any
+  use of the Copernicus information or data it contains. The series were retrieved through the **Open-Meteo archive API**, not from the Copernicus Climate Data Store.
+- **ECMWF IFS.** ECMWF open data (CC BY 4.0) via Open-Meteo.
+- **Energinet.** Energi Data Service (www.energidataservice.dk), CC BY 4.0. The series were resampled and divided by installed capacity.
 
-The underlying hourly wind fields are **ERA5 reanalysis**, produced by ECMWF and
-distributed through the Copernicus Climate Data Store. They were retrieved here
-through the **Open-Meteo ERA5 archive endpoint**
-(`https://archive-api.open-meteo.com/v1/era5`), which serves the same reanalysis
-without requiring CDS credentials. Both route points fall on ERA5's native
-0.25 degree grid, so no horizontal interpolation is applied.
-
-> This work contains modified Copernicus Climate Change Service information
-> (2014-2023). Neither the European Commission nor ECMWF is responsible for any
-> use that may be made of the Copernicus information or data it contains.
-
-ERA5 is published under the Copernicus Licence, which permits redistribution and
-adaptation provided the source is acknowledged and modification is indicated.
-The arrays here are modified: interpolated to 5-minute resolution, converted to
-turbine power, normalized, windowed, and labelled.
-
-If you use these data, please cite ERA5 as well as this repository:
-
-> Hersbach, H., et al. (2020). The ERA5 global reanalysis.
-> *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999-2049.
-> https://doi.org/10.1002/qj.3803
-
-The MIT licence in the repository root applies to the **code**, not to these
-data files.
+The arrays are modified: converted to normalized turbine power, cut into windows and labelled.

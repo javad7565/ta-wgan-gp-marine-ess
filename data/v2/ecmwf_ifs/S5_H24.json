@@ -1,0 +1,121 @@
+{
+  "site": {
+    "sid": "S5",
+    "region": "North Sea (near FINO1)",
+    "regime": "mid-latitude storm track",
+    "lat": 54.0,
+    "lon": 6.5
+  },
+  "product": "ecmwf_ifs",
+  "source": "ECMWF IFS analysis, ~9 km, 2017 onward, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    2017,
+    2023
+  ],
+  "split_blocks": {
+    "train": null,
+    "val": [
+      "2017-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 54.024605,
+    "grid_lon": 6.4534883,
+    "snap_deg": 0.04651,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "ECMWF open data (CC BY 4.0) via Open-Meteo",
+  "setting": "H24",
+  "window": 576,
+  "h": 24,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": {
+      "n": 0,
+      "block_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "val": {
+      "n": 707,
+      "block_label_counts": [
+        798,
+        526,
+        480,
+        5526,
+        1154
+      ],
+      "window_label_counts": [
+        0,
+        0,
+        0,
+        707,
+        0
+      ]
+    },
+    "test": {
+      "n": 1803,
+      "block_label_counts": [
+        2883,
+        1436,
+        1189,
+        13132,
+        2996
+      ],
+      "window_label_counts": [
+        0,
+        2,
+        0,
+        1801,
+        0
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 23
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 12,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/ecmwf_ifs/S5_H24.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/ecmwf_ifs/S5_H24.npz --site S5 --setting H24 --h 24 --w 24 --dt-hours 1 --stride 24"
+}

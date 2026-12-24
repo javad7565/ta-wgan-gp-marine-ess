@@ -1,0 +1,121 @@
+{
+  "site": {
+    "sid": "S8",
+    "region": "Tropical Atlantic",
+    "regime": "trade winds, steady",
+    "lat": 15.0,
+    "lon": -40.0
+  },
+  "product": "ecmwf_ifs",
+  "source": "ECMWF IFS analysis, ~9 km, 2017 onward, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    2017,
+    2023
+  ],
+  "split_blocks": {
+    "train": null,
+    "val": [
+      "2017-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 15.008787,
+    "grid_lon": -40.0,
+    "snap_deg": 0.00879,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "ECMWF open data (CC BY 4.0) via Open-Meteo",
+  "setting": "H8",
+  "window": 192,
+  "h": 8,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": {
+      "n": 0,
+      "block_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "val": {
+      "n": 723,
+      "block_label_counts": [
+        1048,
+        795,
+        411,
+        378,
+        260
+      ],
+      "window_label_counts": [
+        135,
+        127,
+        83,
+        348,
+        30
+      ]
+    },
+    "test": {
+      "n": 1819,
+      "block_label_counts": [
+        2474,
+        1722,
+        1150,
+        808,
+        1122
+      ],
+      "window_label_counts": [
+        335,
+        286,
+        236,
+        841,
+        121
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 7
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 4,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/ecmwf_ifs/S8_H8.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/ecmwf_ifs/S8_H8.npz --site S8 --setting H8 --h 8 --w 24 --dt-hours 1 --stride 24"
+}

@@ -1,0 +1,124 @@
+{
+  "site": {
+    "sid": "S2",
+    "region": "Persian Gulf",
+    "regime": "enclosed, Shamal events",
+    "lat": 26.5,
+    "lon": 52.0
+  },
+  "product": "era5",
+  "source": "ERA5 reanalysis (ECMWF/Copernicus), 0.25 deg, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    1994,
+    2023
+  ],
+  "split_blocks": {
+    "train": [
+      "1994-01-01",
+      "2016-01-01"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 26.5,
+    "grid_lon": 52.0,
+    "snap_deg": 0.0,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.",
+  "setting": "I5",
+  "window": 576,
+  "h": 24,
+  "w": 24,
+  "dt_hours": 0.08333333333333333,
+  "stride_steps": 288,
+  "counts": {
+    "train": {
+      "n": 8034,
+      "block_label_counts": [
+        612,
+        405,
+        501,
+        2704,
+        3812
+      ],
+      "window_label_counts": [
+        612,
+        405,
+        501,
+        2704,
+        3812
+      ]
+    },
+    "val": {
+      "n": 1095,
+      "block_label_counts": [
+        73,
+        47,
+        75,
+        334,
+        566
+      ],
+      "window_label_counts": [
+        73,
+        47,
+        75,
+        334,
+        566
+      ]
+    },
+    "test": {
+      "n": 1824,
+      "block_label_counts": [
+        123,
+        70,
+        104,
+        543,
+        984
+      ],
+      "window_label_counts": [
+        123,
+        70,
+        104,
+        543,
+        984
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 2
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 1,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/era5/S2_I5.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/era5/S2_I5.npz --site S2 --setting I5 --h 24 --w 24 --dt-hours 0.0833333 --stride 288 --source-dt-hours 1"
+}

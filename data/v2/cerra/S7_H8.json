@@ -1,0 +1,124 @@
+{
+  "site": {
+    "sid": "S7",
+    "region": "Central Mediterranean",
+    "regime": "mixed, seasonal",
+    "lat": 35.5,
+    "lon": 18.0
+  },
+  "product": "cerra",
+  "source": "CERRA regional reanalysis (Copernicus), 5.5 km, Europe, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    1994,
+    2020
+  ],
+  "split_blocks": {
+    "train": [
+      "1994-01-01",
+      "2016-01-01"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2021-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 35.491467,
+    "grid_lon": 17.995789,
+    "snap_deg": 0.00853,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.",
+  "setting": "H8",
+  "window": 192,
+  "h": 8,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": {
+      "n": 8028,
+      "block_label_counts": [
+        2139,
+        1252,
+        1390,
+        12527,
+        14804
+      ],
+      "window_label_counts": [
+        174,
+        70,
+        96,
+        4952,
+        2736
+      ]
+    },
+    "val": {
+      "n": 1089,
+      "block_label_counts": [
+        332,
+        194,
+        170,
+        1745,
+        1915
+      ],
+      "window_label_counts": [
+        21,
+        17,
+        17,
+        705,
+        329
+      ]
+    },
+    "test": {
+      "n": 724,
+      "block_label_counts": [
+        190,
+        126,
+        129,
+        1083,
+        1368
+      ],
+      "window_label_counts": [
+        16,
+        7,
+        4,
+        453,
+        244
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 14
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 4,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/cerra/S7_H8.npz",
+  "created_utc": "2026-11-29T00:39Z",
+  "code_rev": "8f74c4e",
+  "run_v2_args": "--data data/v2/cerra/S7_H8.npz --site S7 --setting H8 --h 8 --w 24 --dt-hours 1 --stride 24"
+}

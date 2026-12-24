@@ -1,0 +1,114 @@
+{
+  "site": {
+    "sid": "S5",
+    "region": "North Sea (near FINO1)",
+    "regime": "mid-latitude storm track",
+    "lat": 54.0,
+    "lon": 6.5
+  },
+  "product": "era5",
+  "source": "ERA5 reanalysis (ECMWF/Copernicus), 0.25 deg, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    1994,
+    2023
+  ],
+  "split_blocks": {
+    "train": [
+      "1994-01-01",
+      "2016-01-01"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 54.0,
+    "grid_lon": 6.5,
+    "snap_deg": 0.0,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.",
+  "setting": "H8",
+  "window": 192,
+  "h": 8,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": 4010,
+    "val": {
+      "n": 1089,
+      "block_label_counts": [
+        484,
+        284,
+        280,
+        2688,
+        620
+      ],
+      "window_label_counts": [
+        16,
+        11,
+        8,
+        1016,
+        38
+      ]
+    },
+    "test": {
+      "n": 1819,
+      "block_label_counts": [
+        1052,
+        458,
+        461,
+        4245,
+        1060
+      ],
+      "window_label_counts": [
+        31,
+        20,
+        20,
+        1688,
+        60
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 14
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 4,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/phase6/half/era5/S5_H8.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "c7d33e8",
+  "run_v2_args": "--data data/v2/era5/S5_H8.npz --site S5 --setting H8 --h 8 --w 24 --dt-hours 1 --stride 24",
+  "phase6": {
+    "condition": "half",
+    "train_from": "2005-01-01",
+    "n_train_before": 8028,
+    "n_train_after": 4010
+  }
+}

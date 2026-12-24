@@ -1,0 +1,130 @@
+{
+  "site": {
+    "sid": "DK2",
+    "region": "Denmark offshore, price area DK2"
+  },
+  "product": "energinet",
+  "source": "Energinet, Energi Data Service, dataset ElectricityProdex5MinRealtime (OffshoreWindPower, MW), https://www.energidataservice.dk/",
+  "dataset": "ElectricityProdex5MinRealtime",
+  "variable": "OffshoreWindPower (MW), aggregate of all offshore farms in the area",
+  "years": [
+    2015,
+    2025
+  ],
+  "split_blocks": {
+    "train": [
+      "2015-01-01",
+      "2022-01-01"
+    ],
+    "val": [
+      "2022-01-01",
+      "2023-01-01"
+    ],
+    "test": [
+      "2023-01-01",
+      "2026-01-01"
+    ]
+  },
+  "normalization": {
+    "method": "annual_q999",
+    "scale_mw_per_year": {
+      "2015": 414.98999,
+      "2016": 412.5821003449999,
+      "2017": 413.6678709669999,
+      "2018": 407.55571703699985,
+      "2019": 407.208923247,
+      "2020": 413.13419044499983,
+      "2021": 980.1189239299999,
+      "2022": 971.549988,
+      "2023": 974.6564068079998,
+      "2024": 973.8377786169998,
+      "2025": 977.0186697260002
+    }
+  },
+  "commissioning_exclusion": {
+    "applied": true,
+    "months": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05"
+    ],
+    "rule": "after a booked capacity increase > 5%, months until the monthly peak output first reaches 0.85 x booked capacity"
+  },
+  "n_missing_steps": 683,
+  "licence": "Energi Data Service data, CC BY 4.0 (confirm on the dataset page)",
+  "setting": "M5",
+  "window": 576,
+  "h": 24,
+  "w": 24,
+  "dt_hours": 0.08333333333333333,
+  "stride_steps": 288,
+  "counts": {
+    "train": {
+      "n": 2390,
+      "block_label_counts": [
+        282,
+        215,
+        234,
+        1199,
+        460
+      ],
+      "window_label_counts": [
+        282,
+        215,
+        234,
+        1199,
+        460
+      ]
+    },
+    "val": {
+      "n": 360,
+      "block_label_counts": [
+        58,
+        28,
+        35,
+        160,
+        79
+      ],
+      "window_label_counts": [
+        58,
+        28,
+        35,
+        160,
+        79
+      ]
+    },
+    "test": {
+      "n": 1074,
+      "block_label_counts": [
+        119,
+        73,
+        95,
+        622,
+        165
+      ],
+      "window_label_counts": [
+        119,
+        73,
+        95,
+        622,
+        165
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 39,
+    "excluded": 152,
+    "outside_or_straddling": 2
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 1,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/energinet/annual_q999/DK2_M5.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/energinet/annual_q999/DK2_M5.npz --site DK2 --setting M5 --h 24 --w 24 --dt-hours 0.0833333 --stride 288"
+}

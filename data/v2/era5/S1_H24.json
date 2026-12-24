@@ -1,0 +1,124 @@
+{
+  "site": {
+    "sid": "S1",
+    "region": "Gulf of Oman",
+    "regime": "semi-enclosed, low wind",
+    "lat": 25.0,
+    "lon": 58.0
+  },
+  "product": "era5",
+  "source": "ERA5 reanalysis (ECMWF/Copernicus), 0.25 deg, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    1994,
+    2023
+  ],
+  "split_blocks": {
+    "train": [
+      "1994-01-01",
+      "2016-01-01"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 25.0,
+    "grid_lon": 58.0,
+    "snap_deg": 0.0,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information or data it contains.",
+  "setting": "H24",
+  "window": 576,
+  "h": 24,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": {
+      "n": 8012,
+      "block_label_counts": [
+        4744,
+        3156,
+        3576,
+        12515,
+        72153
+      ],
+      "window_label_counts": [
+        97,
+        38,
+        44,
+        1709,
+        6124
+      ]
+    },
+    "val": {
+      "n": 1073,
+      "block_label_counts": [
+        623,
+        338,
+        469,
+        1382,
+        10064
+      ],
+      "window_label_counts": [
+        11,
+        0,
+        5,
+        236,
+        821
+      ]
+    },
+    "test": {
+      "n": 1803,
+      "block_label_counts": [
+        872,
+        480,
+        776,
+        2974,
+        16534
+      ],
+      "window_label_counts": [
+        21,
+        4,
+        12,
+        403,
+        1363
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 46
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 12,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/era5/S1_H24.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/era5/S1_H24.npz --site S1 --setting H24 --h 24 --w 24 --dt-hours 1 --stride 24"
+}

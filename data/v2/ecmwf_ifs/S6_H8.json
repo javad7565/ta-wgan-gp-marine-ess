@@ -1,0 +1,121 @@
+{
+  "site": {
+    "sid": "S6",
+    "region": "Baltic (near Kriegers Flak, DK2)",
+    "regime": "semi-enclosed, mid-latitude",
+    "lat": 55.0,
+    "lon": 13.0
+  },
+  "product": "ecmwf_ifs",
+  "source": "ECMWF IFS analysis, ~9 km, 2017 onward, via the Open-Meteo archive API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "variable": "wind_speed_100m",
+  "years": [
+    2017,
+    2023
+  ],
+  "split_blocks": {
+    "train": null,
+    "val": [
+      "2017-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2024-01-01"
+    ]
+  },
+  "site_check": {
+    "on_0p25_grid": true,
+    "grid_lat": 54.938488,
+    "grid_lon": 13.06163,
+    "snap_deg": 0.06163,
+    "elevation_m": 0.0,
+    "possible_land": false,
+    "ok": true
+  },
+  "n_missing_hours": {
+    "wind_speed_100m": 0,
+    "wind_speed_10m": 0
+  },
+  "power_curve": {
+    "type": "generic piecewise cubic, normalized",
+    "v_cut_in": 3.0,
+    "v_rated": 12.0,
+    "v_cut_out": 25.0
+  },
+  "licence": "ECMWF open data (CC BY 4.0) via Open-Meteo",
+  "setting": "H8",
+  "window": 192,
+  "h": 8,
+  "w": 24,
+  "dt_hours": 1.0,
+  "stride_steps": 24,
+  "counts": {
+    "train": {
+      "n": 0,
+      "block_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "window_label_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "val": {
+      "n": 723,
+      "block_label_counts": [
+        307,
+        187,
+        212,
+        1814,
+        372
+      ],
+      "window_label_counts": [
+        8,
+        5,
+        2,
+        700,
+        8
+      ]
+    },
+    "test": {
+      "n": 1819,
+      "block_label_counts": [
+        842,
+        400,
+        505,
+        4513,
+        1016
+      ],
+      "window_label_counts": [
+        26,
+        16,
+        21,
+        1710,
+        46
+      ]
+    }
+  },
+  "dropped": {
+    "gap": 0,
+    "excluded": 0,
+    "outside_or_straddling": 7
+  },
+  "labels": {
+    "block_hours": 48.0,
+    "blocks_per_window": 4,
+    "y": "fraction of blocks per class (steady, +ramp, -ramp, high var, low gen)"
+  },
+  "npz": "data/v2/ecmwf_ifs/S6_H8.npz",
+  "created_utc": "2026-11-28T18:34Z",
+  "code_rev": "3423ab7",
+  "run_v2_args": "--data data/v2/ecmwf_ifs/S6_H8.npz --site S6 --setting H8 --h 8 --w 24 --dt-hours 1 --stride 24"
+}
