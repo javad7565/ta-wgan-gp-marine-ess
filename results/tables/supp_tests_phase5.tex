@@ -1,0 +1,29 @@
+\begin{longtable}{@{}lllrrl@{}}
+\toprule
+Model & Reference & Decision & Median difference (pp) & $p$ & Sites lower\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{@{}l}{\emph{Sizing regret, first fuel curve (mean over the nine operating cases per run)}}\\
+WGAN-SD & F-WGAN & regret & $-$0.069 & $<$0.001 & 7/8\\
+B1a history & WGAN-SD & regret & +0.009 & 0.168 & 2/8\\
+B1a history & F-WGAN & regret & $-$0.061 & 0.009 & 7/8\\
+WGAN-SD & B3 seasonal AR & regret & $-$0.335 & $<$0.001 & 7/8\\
+WGAN-SD & B1b block bootstrap & regret & $-$0.663 & $<$0.001 & 8/8\\
+WGAN-SD & B2 copula & regret & $-$2.550 & $<$0.001 & 8/8\\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Reserve and firming storage (exploratory, added after the analysis plan, no Holm correction)}}\\
+WGAN-SD (V1) & F-WGAN (V0) & $R_1$ & $-$6.72 & 0.004 & 6/8\\
+WGAN-SD (V1) & F-WGAN (V0) & $R_3$ & $-$1.11 & 0.015 & 5/8\\
+WGAN-SD (V1) & F-WGAN (V0) & $E^{\mathrm{req}}_{95}$ & +0.91 & 0.032 & 1/8\\
+TCN (V2) & F-WGAN (V0) & $R_1$ & $-$4.53 & 0.060 & 6/8\\
+TCN (V2) & F-WGAN (V0) & $R_3$ & $-$0.76 & 0.169 & 5/8\\
+TCN (V2) & F-WGAN (V0) & $E^{\mathrm{req}}_{95}$ & $-$0.51 & 0.360 & 5/8\\
+History (B1a) & F-WGAN (V0) & $R_1$ & $-$4.55 & 0.027 & 6/8\\
+History (B1a) & F-WGAN (V0) & $R_3$ & $-$0.99 & 0.040 & 6/8\\
+History (B1a) & F-WGAN (V0) & $E^{\mathrm{req}}_{95}$ & $-$0.54 & 0.178 & 4/8\\
+WGAN-SD (V1) & History (B1a) & $R_1$ & $-$0.90 & 0.527 & 5/8\\
+WGAN-SD (V1) & History (B1a) & $R_3$ & $-$0.22 & 0.439 & 5/8\\
+WGAN-SD (V1) & History (B1a) & $E^{\mathrm{req}}_{95}$ & +0.98 & 0.019 & 1/8\\
+\end{longtable}

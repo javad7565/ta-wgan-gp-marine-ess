@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Variant & ACF err. $\downarrow$ & $E_{2\text{--}6\,\mathrm{h}}$ $\downarrow$ & Ramp $\Wone$ 1\,h $\downarrow$ & Lull $\Wone$ $\downarrow$ & VS vs V0 (\%) $\downarrow$ & Disc. score $\downarrow$\\
+\midrule
+V0 \fwgan & 0.013 (5) & 0.378 (10) & 5.11e-03 (10) & 2.670 (9) & 0 (5) & 0.044 (7)\\
+V1 \ours & 0.015 (8) & 0.152 (3) & 2.17e-03 (2) & 1.722 (4) & $-$0.01 (2) & 0.031 (2)\\
+\addlinespace
+V2 TCN $D$ & 0.015 (10) & 0.157 (4) & 2.25e-03 (3) & 1.393 (2) & +0.00 (7) & 0.027 (1)\\
+V3 spectral $D$ & 0.013 (3) & 0.285 (7)$^{\dagger}$ & 5.03e-03 (8) & 2.496 (8) & +0.02 (9) & 0.048 (8)\\
+\addlinespace
+V4 $\mathcal{L}_{\mathrm{ACF}}$ & 0.015 (9)$^{\dagger}$ & 0.396 (11) & 5.14e-03 (11) & 2.855 (11) & +0.05 (10) & 0.049 (9)\\
+V5 $\mathcal{L}_{\mathrm{PSD}}$ & 0.014 (6) & 0.099 (1)$^{\dagger}$ & 4.51e-03 (6) & 2.379 (6) & +0.00 (6) & 0.037 (4)\\
+V6 $\mathcal{L}_{\mathrm{ramp}}$ & 0.012 (2) & 0.319 (8) & 2.72e-03 (4)$^{\dagger}$ & 1.686 (3) & $-$0.01 (4) & 0.055 (10)\\
+V7 all three losses & 0.015 (7)$^{\dagger}$ & 0.113 (2)$^{\dagger}$ & 4.84e-03 (7)$^{\dagger}$ & 2.452 (7) & $-$0.01 (3) & 0.041 (5)\\
+\addlinespace
+V8 wider $\Df$ & 0.011 (1) & 0.362 (9) & 5.11e-03 (9) & 2.792 (10) & +0.01 (8) & 0.044 (6)\\
+V9 $\Ds$ only & 0.172 (11) & 0.280 (6) & 2.12e-03 (1) & 2.143 (5) & +4.90 (11) & 0.136 (11)\\
+V10 V1 + attention & 0.013 (4) & 0.196 (5) & 2.75e-03 (5) & 1.314 (1) & $-$0.02 (1) & 0.032 (3)\\
+\bottomrule
+\end{tabular}

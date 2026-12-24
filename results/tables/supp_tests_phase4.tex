@@ -1,0 +1,53 @@
+\begin{longtable}{@{}llrrrrrl@{}}
+\toprule
+Model & Metric & $n$ & Ratio & $\delta$ & $p$ & Holm & Site wins\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-WGAN & marginal $W_1$ & 24 & 1.36 & $-$0.50 & 0.001 & 0.021 & 1/8\\
+F-WGAN & ACF error & 24 & 0.96 & +0.08 & 0.345 & 1.000 & 5/8\\
+F-WGAN & $E_{2\text{--}6\,\mathrm{h}}$ & 24 & 2.14 & $-$0.50 & 0.018 & 0.250 & 2/8\\
+F-WGAN & $E_{>48\,\mathrm{h}}$ & 24 & 0.91 & +0.17 & 0.422 & 1.000 & 5/8\\
+F-WGAN & ramp $W_1$ 1 h & 24 & 2.76 & $-$0.75 & $<$0.001 & $<$0.001 & 1/8\\
+F-WGAN & lull $W_1$ & 24 & 1.81 & $-$0.50 & 0.003 & 0.045 & 2/8\\
+F-WGAN & $\rho_{\mathrm{seam}}$ & 24 & 3.40 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+F-WGAN & variogram score & 24 & 1.00 & $-$0.17 & 0.584 & 1.000 & 3/8\\
+F-WGAN & disc. score & 24 & 1.11 & $-$0.08 & 0.241 & 1.000 & 3/8\\
+B1a history & marginal $W_1$ & 24 & 1.03 & $-$0.08 & 0.663 & 1.000 & 5/8\\
+B1a history & ACF error & 24 & 0.96 & +0.08 & 0.241 & 1.000 & 5/8\\
+B1a history & $E_{2\text{--}6\,\mathrm{h}}$ & 24 & 0.76 & +0.92 & $<$0.001 & $<$0.001 & 8/8\\
+B1a history & $E_{>48\,\mathrm{h}}$ & 24 & 1.04 & $-$0.08 & 0.812 & 1.000 & 3/8\\
+B1a history & ramp $W_1$ 1 h & 24 & 0.86 & +0.67 & 0.018 & 0.250 & 7/8\\
+B1a history & lull $W_1$ & 24 & 0.73 & +0.50 & $<$0.001 & 0.007 & 6/8\\
+B1a history & $\rho_{\mathrm{seam}}$ & 24 & 0.57 & +0.75 & $<$0.001 & $<$0.001 & 7/8\\
+B1a history & variogram score & 24 & 1.00 & +0.42 & 0.015 & 0.226 & 6/8\\
+B1a history & disc. score & 24 & 0.93 & +0.00 & 0.643 & 1.000 & 4/8\\
+B1b block bootstrap & marginal $W_1$ & 24 & 0.89 & +0.25 & 0.317 & 1.000 & 5/8\\
+B1b block bootstrap & ACF error & 24 & 5.80 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B1b block bootstrap & $E_{2\text{--}6\,\mathrm{h}}$ & 24 & 10.32 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B1b block bootstrap & $E_{>48\,\mathrm{h}}$ & 24 & 5.30 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B1b block bootstrap & ramp $W_1$ 1 h & 24 & 5.08 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B1b block bootstrap & lull $W_1$ & 24 & 3.11 & $-$0.75 & $<$0.001 & $<$0.001 & 2/8\\
+B1b block bootstrap & $\rho_{\mathrm{seam}}$ & 24 & 0.52 & +0.83 & $<$0.001 & $<$0.001 & 7/8\\
+B1b block bootstrap & variogram score & 24 & 1.05 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B1b block bootstrap & disc. score & 24 & 8.38 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & marginal $W_1$ & 24 & 0.76 & +0.25 & 0.053 & 0.579 & 4/8\\
+B2 copula & ACF error & 24 & 5.45 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & $E_{2\text{--}6\,\mathrm{h}}$ & 24 & 16.89 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & $E_{>48\,\mathrm{h}}$ & 24 & 1.76 & $-$0.58 & $<$0.001 & 0.006 & 2/8\\
+B2 copula & ramp $W_1$ 1 h & 24 & 26.44 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & lull $W_1$ & 24 & 6.07 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & $\rho_{\mathrm{seam}}$ & 24 & 0.56 & +0.75 & $<$0.001 & $<$0.001 & 7/8\\
+B2 copula & variogram score & 24 & 1.03 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B2 copula & disc. score & 24 & 14.72 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B3 seasonal AR & marginal $W_1$ & 24 & 1.21 & $-$0.08 & 0.188 & 1.000 & 4/8\\
+B3 seasonal AR & ACF error & 24 & 2.33 & $-$0.33 & 0.003 & 0.048 & 3/8\\
+B3 seasonal AR & $E_{2\text{--}6\,\mathrm{h}}$ & 24 & 3.87 & $-$0.75 & $<$0.001 & 0.002 & 1/8\\
+B3 seasonal AR & $E_{>48\,\mathrm{h}}$ & 24 & 1.26 & $-$0.25 & 0.039 & 0.474 & 3/8\\
+B3 seasonal AR & ramp $W_1$ 1 h & 24 & 6.37 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B3 seasonal AR & lull $W_1$ & 24 & 3.59 & $-$0.75 & $<$0.001 & $<$0.001 & 1/8\\
+B3 seasonal AR & $\rho_{\mathrm{seam}}$ & 24 & 0.57 & +0.92 & $<$0.001 & $<$0.001 & 7/8\\
+B3 seasonal AR & variogram score & 24 & 1.01 & $-$1.00 & $<$0.001 & $<$0.001 & 0/8\\
+B3 seasonal AR & disc. score & 24 & 3.34 & $-$0.42 & 0.004 & 0.062 & 2/8\\
+\end{longtable}

@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Model & $\Wone$ & ACF err. & $E_{2\text{--}6\,\mathrm{h}}$ & $E_{>48\,\mathrm{h}}$ & Ramp $\Wone$ 1\,h ($\times10^{3}$) & Lull $\Wone$ (h) & $\rho_{\mathrm{seam}}$ & VS vs \ours\ (\%) & Disc. score & Mean rank\\
+\midrule
+\ours & 0.010 & 0.015 & 0.152 & 0.079 & 2.173 & 1.722 & 1.770 & 0 & 0.031 & 2.19\\
+\fwgan\ (B4) & 0.015 & 0.013 & 0.378 & \textbf{0.074} & 5.113 & 2.670 & 6.458 & +0.0 & 0.044 & 2.69\\
+Historical windows (B1a) & 0.010 & \textbf{0.012} & \textbf{0.116} & 0.076 & \textbf{1.828} & \textbf{1.338} & 0.943 & \textbf{$-$0.1} & \textbf{0.020} & 1.25\\
+Block bootstrap (B1b) & 0.011 & 0.075 & 1.446 & 0.375 & 12.78 & 5.091 & 0.979 & +5.1 & 0.269 & 5.19\\
+Gaussian copula (B2) & \textbf{0.010} & 0.064 & 2.613 & 0.108 & 78.60 & 11.60 & 0.964 & +2.7 & 0.372 & 5.62\\
+Seasonal AR (B3) & 0.014 & 0.031 & 0.633 & 0.087 & 14.43 & 5.154 & 0.977 & +0.5 & 0.081 & 4.06\\
+\bottomrule
+\end{tabular}
